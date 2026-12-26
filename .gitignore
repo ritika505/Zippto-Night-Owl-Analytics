@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+# Environment & secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+logs/
+*.log
+
+# Raw dataset (do not redistribute without permission)
+Datasets/
+data/raw/
+
+# Local databases, WAL files, & generated binary artifacts (reproducible via `python run.py`)
+*.duckdb
+*.duckdb.wal
+*.wal
+data/processed/*.parquet
+
+# Sensitive / ad-hoc CSV exports
+exports/
+data/exports/
+*_pii*.csv
+*_sensitive*.csv
+
+# Node / Vite frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: zippto-night-owl-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AUTH_ENABLED
+        value: "false"
+      - key: DUCKDB_READ_ONLY
+        value: "true"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: EXPOSE_API_DOCS
+        value: "false"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false

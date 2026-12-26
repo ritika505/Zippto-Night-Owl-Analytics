@@ -1,0 +1,2 @@
+segment,orders,avg_cm_before_store_per_order,fixed_cost_per_store_night,current_orders_per_store_night,breakeven_orders_per_store_night,gap_orders_per_store_night,pct_increase_needed
+Overall Night,29343,48.70962650035784,2300.0,32.74888392857143,47.21859240663862,14.46970847806719,44.18382168267799

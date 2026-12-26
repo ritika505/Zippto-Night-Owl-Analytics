@@ -1,0 +1,7 @@
+step,rows_delta,rows_remaining
+1. Raw rows in orders.csv,340249,340249
+2. Remove exact full-row duplicates,-1133,339116
+3. Remove cross-system duplicate order_ids,-2569,336547
+4. Exclude test orders (is_test = True),-900,335647
+5. Isolate REFUNDED negative rows (-R),-10005,325642
+6. Exclude CANCELLED orders,-8661,316981

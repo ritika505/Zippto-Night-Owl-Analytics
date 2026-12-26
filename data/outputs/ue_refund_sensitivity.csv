@@ -1,0 +1,4 @@
+scenario,total_cm_inr,cm_per_order_inr
+Base (cost_sheet.json: no refund deduction from Net Revenue),-631513.4295999999,-21.521774515216574
+Refund Margin-Adjusted (CM - 22% of Refunded GMV),-714893.0511999999,-24.363325195106153
+Refund Full-Cost Absorbed (CM - 100% of Refunded GMV),-1010511.7096,-34.43791396926013

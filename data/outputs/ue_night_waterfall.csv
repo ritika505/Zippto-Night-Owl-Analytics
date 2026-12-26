@@ -1,0 +1,12 @@
+line_item,total_inr,per_order_inr,kind
+GMV (Delivered),13940154.260000002,475.07597246362,info
+Less: Promo Discounts,-318078.94,-10.840027945336196,relative
+Goods Value After Discount,13622075.320000002,464.2359445182838,subtotal
+Gross Margin on Goods (22%),2996856.5704,102.13190779402242,absolute
+Plus: Delivery Fee Revenue,339725.0,11.577718706335412,relative
+Net Revenue,3336581.5704,113.70962650035784,total
+Less: Rider Cost,-1701894.0,-58.0,relative
+Less: Packaging Cost,-205401.0,-7.0,relative
+CM Before Store Fixed Cost,1429286.5704,48.70962650035784,total
+Less: Night Store Fixed Cost,-2060800.0,-70.23140101557442,relative
+Contribution Margin,-631513.4295999999,-21.521774515216574,total

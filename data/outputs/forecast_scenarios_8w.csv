@@ -1,0 +1,6 @@
+scenario,active_stores,projected_orders_8w,avg_cm_before_store,fixed_cost_8w,key_assumption,projected_cm_before_store_8w,projected_cm_total_8w,projected_cm_per_order
+"1. Status Quo (16 stores, 50/50 free/₹25 fee)",16,28304.000000000004,48.70962650035784,2060800.0,Forecast baseline continues unchanged,1378677.2684661285,-682122.7315338715,-24.099870390540964
+"2. End Free Delivery (16 stores, all pay ₹25)",16,26215.660021129403,61.98528149238354,2060800.0,All users pay ₹25 fee; volume reverts to causal control rate,1624985.0659183315,-435814.9340816685,-16.62422131391728
+"3. Hub Consolidation (12 stores: cut 2 GGN + 2 HYD, 90% retained)",12,27310.4710493133,48.70962650035784,1545600.0,Assumes 90% of GGN/HYD demand retained via 2 hub stores/city,1330282.8443608866,-215317.1556391134,-7.884051331459088
+4. Combined: 12 Hubs + End Free Delivery (90% GGN/HYD retained),12,25295.436123717303,61.98528149238354,1545600.0,12 night hubs + ₹25 fee + 90% GGN/HYD demand retention,1567944.7286012243,22344.728601224255,0.8833502016703152
+"5. Scale Free Delivery 100% (16 stores, ₹0 fee)",16,30392.3399788706,37.25838391519614,2060800.0,All users get ₹0 fee; volume matches causal treatment rate,1132369.471013925,-928430.528986075,-30.548175284678294

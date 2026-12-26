@@ -44,7 +44,7 @@ from src.statistical_tests import (
     two_proportion_z_test,
     welch_and_nonparametric_test,
 )
-from src.unit_economics import load_cost_parameters
+from src.unit_economics import CostParameters, load_cost_parameters
 
 APP_VERSION = "2.0.0"
 
@@ -99,8 +99,27 @@ _VALID_EXPERIMENT_GROUPS = frozenset({"free_delivery", "control"})
 
 
 @lru_cache(maxsize=1)
-def _cost_params():
-    return load_cost_parameters()
+def _cost_params() -> CostParameters:
+    """Load cost parameters from raw files if present, else from zippto.duckdb."""
+    try:
+        return load_cost_parameters()
+    except FileNotFoundError:
+        con = _get_con()
+        try:
+            cs = con.execute(
+                "SELECT gross_margin_on_goods, packaging_cost_per_order, night_store_cost_per_store_night FROM dim_cost_sheet LIMIT 1"
+            ).fetchone()
+            rider_rows = con.execute(
+                "SELECT hour, rider_cost_per_order FROM dim_cost_rider_by_hour"
+            ).fetchall()
+        finally:
+            con.close()
+        return CostParameters(
+            gross_margin_on_goods=float(cs[0]),
+            packaging_cost_per_order=float(cs[1]),
+            night_store_cost_per_store_night=float(cs[2]),
+            rider_cost_by_hour={int(h): float(c) for h, c in rider_rows},
+        )
 
 
 def _get_con() -> duckdb.DuckDBPyConnection:
@@ -1232,20 +1251,43 @@ def data_quality() -> dict[str, Any]:
             FROM fct_refunds
             """
         ).fetchdf().iloc[0].to_dict()
-        raw_path_str = str(RAW_ORDERS_PATH)
-        raw_stats = con.execute(
-            """
-            SELECT
-                COUNT(*) AS raw_rows,
-                COUNT(*) - COUNT(DISTINCT order_id) AS duplicate_order_ids,
-                SUM(CASE WHEN ENDS_WITH(created_at, 'Z') THEN 1 ELSE 0 END) AS raw_utc_rows,
-                SUM(CASE WHEN is_test THEN 1 ELSE 0 END) AS raw_test_rows,
-                SUM(CASE WHEN promo_code IS NULL THEN 1 ELSE 0 END) AS null_promo_code,
-                SUM(CASE WHEN delivered_minutes IS NULL THEN 1 ELSE 0 END) AS null_delivered_minutes
-            FROM read_csv_auto(?, types={'order_id': 'VARCHAR', 'created_at': 'VARCHAR', 'promo_code': 'VARCHAR'})
-            """,
-            [raw_path_str],
-        ).fetchdf().iloc[0].to_dict()
+        if RAW_ORDERS_PATH.exists():
+            raw_path_str = str(RAW_ORDERS_PATH)
+            raw_stats = con.execute(
+                """
+                SELECT
+                    COUNT(*) AS raw_rows,
+                    COUNT(*) - COUNT(DISTINCT order_id) AS duplicate_order_ids,
+                    SUM(CASE WHEN ENDS_WITH(created_at, 'Z') THEN 1 ELSE 0 END) AS raw_utc_rows,
+                    SUM(CASE WHEN is_test THEN 1 ELSE 0 END) AS raw_test_rows,
+                    SUM(CASE WHEN promo_code IS NULL THEN 1 ELSE 0 END) AS null_promo_code,
+                    SUM(CASE WHEN delivered_minutes IS NULL THEN 1 ELSE 0 END) AS null_delivered_minutes
+                FROM read_csv_auto(?, types={'order_id': 'VARCHAR', 'created_at': 'VARCHAR', 'promo_code': 'VARCHAR'})
+                """,
+                [raw_path_str],
+            ).fetchdf().iloc[0].to_dict()
+        else:
+            # Fallback to validated pipeline outputs when raw CSVs are excluded from deployment
+            wf_map = {str(r["step"]): int(r["rows_delta"]) for _, r in wf.iterrows()}
+            val_map = {str(r["Metric Name"]): r["SQL Result"] for _, r in val.iterrows()}
+            raw_rows_fb = int(wf.iloc[0]["rows_remaining"])
+            dupes_fb = abs(wf_map.get("2. Remove exact full-row duplicates", 0)) + abs(
+                wf_map.get("3. Remove cross-system duplicate order_ids", 0)
+            )
+            test_fb = abs(wf_map.get("4. Exclude test orders (is_test = True)", 0))
+            utc_fb = int(float(val_map.get("Q11: Raw UTC-Stamped Rows", 0)))
+            null_promo_fb = int(
+                con.execute("SELECT SUM(CASE WHEN promo_code IS NULL THEN 1 ELSE 0 END) FROM fct_orders_clean").fetchone()[0]
+                or 0
+            )
+            raw_stats = {
+                "raw_rows": raw_rows_fb,
+                "duplicate_order_ids": dupes_fb,
+                "raw_utc_rows": utc_fb,
+                "raw_test_rows": test_fb,
+                "null_promo_code": null_promo_fb,
+                "null_delivered_minutes": int(refund_info["refund_rows"]) + int(con.execute("SELECT COUNT(*) FROM fct_cancelled_orders").fetchone()[0]),
+            }
         clean_cnt = int(con.execute("SELECT COUNT(*) FROM fct_orders_clean").fetchone()[0])
         cancelled_cnt = int(con.execute("SELECT COUNT(*) FROM fct_cancelled_orders").fetchone()[0])
     finally:

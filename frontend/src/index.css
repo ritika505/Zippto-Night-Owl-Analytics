@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  accent-color: #8B5CF6;
+  --bg-main: #0B1020;
+  --bg-sidebar: #10182B;
+  --bg-sidebar-footer: #0D1425;
+  --bg-card: #151F35;
+  --bg-card-hover: #18233C;
+  --bg-inset: #0F172A;
+  --bg-table-head: #111A2E;
+  --bg-table-hover: #1A2640;
+  --accent-primary: #8B5CF6;
+  --accent-secondary: #38BDF8;
+  --border-subtle: #22304D;
+  --border-strong: #334873;
+  --text-main: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --scrollbar-thumb: #334873;
+  --scrollbar-track: #0B1020;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  accent-color: #7C3AED;
+  --bg-main: #F8FAFC;
+  --bg-sidebar: #FFFFFF;
+  --bg-sidebar-footer: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-inset: #F1F5F9;
+  --bg-table-head: #F1F5F9;
+  --bg-table-hover: #F1F5F9;
+  --accent-primary: #7C3AED;
+  --accent-secondary: #0284C7;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-main: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --scrollbar-thumb: #CBD5E1;
+  --scrollbar-track: #F1F5F9;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible responsive table wrapper with sticky column & row headers */
+.table-scroll {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(520px, 75vh);
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.table-scroll thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.table-scroll thead th {
+  background-color: var(--bg-table-head);
+}
+
+.table-scroll tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--bg-card);
+}
+
+.table-scroll tbody tr:hover th {
+  background-color: var(--bg-table-hover);
+}
+
+/* Subtle card surface */
+.panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 26px -14px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme='dark'] .panel {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 26px -14px rgba(0, 0, 0, 0.45);
+}
+
+/* Theme-aware Recharts & legacy utility class mapping in Light Mode */
+:root[data-theme='light'] .recharts-cartesian-grid line {
+  stroke: #E2E8F0 !important;
+}
+
+:root[data-theme='light'] .recharts-text,
+:root[data-theme='light'] .recharts-legend-item-text {
+  fill: #475569 !important;
+  color: #475569 !important;
+}
+
+:root[data-theme='light'] .text-\[\#F8FAFC\],
+:root[data-theme='light'] .text-\[\#E2E8F0\] {
+  color: #0F172A !important;
+}
+
+:root[data-theme='light'] .text-\[\#CBD5E1\] {
+  color: #334155 !important;
+}
+
+:root[data-theme='light'] .text-\[\#94A3B8\] {
+  color: #64748B !important;
+}
+
+:root[data-theme='light'] .bg-\[\#0B1020\],
+:root[data-theme='light'] .bg-\[\#0B1020\]\/90,
+:root[data-theme='light'] .bg-\[\#0B1020\]\/60 {
+  background-color: #F8FAFC !important;
+}
+
+:root[data-theme='light'] .bg-\[\#0F172A\],
+:root[data-theme='light'] .bg-\[\#0F172A\]\/80,
+:root[data-theme='light'] .bg-\[\#0F172A\]\/95,
+:root[data-theme='light'] .bg-\[\#0F1629\],
+:root[data-theme='light'] .bg-\[\#0D1425\],
+:root[data-theme='light'] .bg-\[\#090E1B\] {
+  background-color: #F1F5F9 !important;
+}
+
+:root[data-theme='light'] .bg-\[\#151F35\],
+:root[data-theme='light'] .bg-\[\#10182B\] {
+  background-color: #FFFFFF !important;
+}
+
+:root[data-theme='light'] .hover\:bg-\[\#162038\]:hover,
+:root[data-theme='light'] .hover\:bg-\[\#1A2640\]:hover,
+:root[data-theme='light'] .hover\:bg-\[\#1B2742\]:hover,
+:root[data-theme='light'] .hover\:bg-\[\#1E2B48\]:hover,
+:root[data-theme='light'] .hover\:bg-\[\#151F35\]:hover {
+  background-color: #E2E8F0 !important;
+}
+
+:root[data-theme='light'] .border-\[\#22304D\],
+:root[data-theme='light'] .border-\[\#1E2B45\],
+:root[data-theme='light'] .border-\[\#1F2C47\],
+:root[data-theme='light'] .border-\[\#1C2840\],
+:root[data-theme='light'] .border-\[\#2B3B5E\],
+:root[data-theme='light'] .border-\[\#334873\] {
+  border-color: #E2E8F0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
