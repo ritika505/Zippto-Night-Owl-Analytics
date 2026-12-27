@@ -25,8 +25,12 @@ async function request(path, options = {}) {
       },
     });
   } catch (err) {
+    const target = API_BASE || window.location.origin;
+    const isLocal = /localhost|127\.0\.0\.1/.test(target);
     throw new Error(
-      'Unable to reach analytics API server. Ensure FastAPI is running on port 8000.'
+      isLocal
+        ? `Unable to reach analytics API at ${target}. Start FastAPI locally with: python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload`
+        : `Unable to reach analytics API at ${target}. Check that VITE_API_BASE_URL is set correctly, Render is awake (free tier takes ~30-60s), and CORS_ALLOWED_ORIGINS on Render includes ${window.location.origin}.`
     );
   }
 
