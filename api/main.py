@@ -298,6 +298,28 @@ def _build_sn_where(
     return where_sql, params
 
 
+@app.get("/")
+def root() -> dict[str, Any]:
+    return {
+        "service": "Zippto Night Owl Analytics API",
+        "status": "ok",
+        "version": APP_VERSION,
+        "health": "/api/health",
+        "endpoints": [
+            "/api/health",
+            "/api/meta",
+            "/api/overview",
+            "/api/business-performance",
+            "/api/unit-economics",
+            "/api/experiment",
+            "/api/customer-insights",
+            "/api/data-quality",
+            "/api/forecast",
+            "/api/ask",
+        ],
+    }
+
+
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     db_exists = DUCKDB_PATH.exists()
